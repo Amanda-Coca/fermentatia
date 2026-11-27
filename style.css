@@ -1,0 +1,2080 @@
+/* ==============================
+   1. SETĂRI GENERALE
+============================== */
+
+:root {
+    --background: #080D12;
+    --surface: #101A22;
+    --surface-light: #15232D;
+    --text: #F0F5F5;
+    --muted: #8B9AA3;
+    --accent: #29D9CB;
+    --border: rgba(255, 255, 255, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.section-padding {
+    padding: 110px 9%;
+}
+
+
+/* ==============================
+   2. MENIU DE NAVIGARE
+============================== */
+
+.header {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 88px;
+    padding: 0 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 38px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-button {
+    border: 1px solid var(--border);
+    padding: 12px 19px;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.nav-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.nav-button span {
+    margin-left: 8px;
+    color: var(--accent);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   3. PAGINA PRINCIPALĂ
+============================== */
+
+.hero {
+    min-height: 760px;
+    padding: 170px 9% 80px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(46px, 5.4vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    font-weight: 600;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.about h2 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 490px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 38px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--accent);
+    color: #071114;
+    padding: 16px 22px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.primary-button:hover {
+    background: #72F5E9;
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    font-size: 13px;
+    color: var(--muted);
+    transition: 0.3s ease;
+}
+
+.secondary-button:hover {
+    color: var(--accent);
+}
+
+.hero-bottom {
+    display: flex;
+    gap: 35px;
+    margin-top: 90px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* ==============================
+   4. ELEMENT VIZUAL ANIMAT
+============================== */
+
+.hero-visual {
+    min-height: 470px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(41, 217, 203, 0.12);
+    filter: blur(90px);
+    border-radius: 50%;
+}
+
+.visual-ring {
+    position: absolute;
+    border: 1px solid rgba(41, 217, 203, 0.25);
+    border-radius: 50%;
+}
+
+.ring-one {
+    width: 340px;
+    height: 340px;
+    animation: rotate 30s linear infinite;
+}
+
+.ring-two {
+    width: 245px;
+    height: 245px;
+    border-style: dashed;
+    animation: rotate 22s linear infinite reverse;
+}
+
+.visual-center {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #183B3B, #0B191F);
+    border: 1px solid rgba(41, 217, 203, 0.6);
+    box-shadow: 0 0 60px rgba(41, 217, 203, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.center-symbol {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 65px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.visual-center span {
+    font-size: 7px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.molecule {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    box-shadow: 0 0 25px var(--accent);
+    z-index: 3;
+}
+
+.molecule-one {
+    top: 70px;
+    left: 28%;
+}
+
+.molecule-two {
+    right: 13%;
+    top: 45%;
+    width: 9px;
+    height: 9px;
+}
+
+.molecule-three {
+    bottom: 65px;
+    left: 25%;
+    width: 7px;
+    height: 7px;
+}
+
+.visual-info {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 4;
+}
+
+.visual-info span {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.visual-info strong {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.info-top {
+    top: 35px;
+    right: 5%;
+}
+
+.info-bottom {
+    bottom: 35px;
+    left: 3%;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==============================
+   5. TITLURI DE SECȚIUNI
+============================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 50px;
+    margin-bottom: 55px;
+}
+
+.section-label {
+    display: block;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.section-heading h2,
+.about h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(35px, 4vw, 53px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.section-heading > p {
+    max-width: 370px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    padding-bottom: 5px;
+}
+
+
+/* ==============================
+   6. CARDURI ȘTIINȚIFICE
+============================== */
+
+.science {
+    border-top: 1px solid var(--border);
+}
+
+.science-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.science-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 30px;
+    min-height: 310px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.science-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(41, 217, 203, 0.5);
+}
+
+.featured-card {
+    background: linear-gradient(145deg, #142A30, #101A22);
+    border-color: rgba(41, 217, 203, 0.3);
+}
+
+.card-number {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.card-icon {
+    color: var(--accent);
+    font-size: 35px;
+    margin-top: 30px;
+}
+
+.science-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    margin-top: 15px;
+}
+
+.science-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 13px;
+}
+
+.science-card a {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 11px;
+    margin-top: 23px;
+}
+
+
+/* ==============================
+   7. PROCESE FERMENTATIVE
+============================== */
+
+.processes {
+    background: #0B1219;
+    border-top: 1px solid var(--border);
+}
+
+.process-list {
+    border-top: 1px solid var(--border);
+}
+
+.process-item {
+    display: grid;
+    grid-template-columns: 70px 1fr 170px 40px;
+    align-items: center;
+    gap: 25px;
+    padding: 35px 15px;
+    border-bottom: 1px solid var(--border);
+    transition: 0.3s ease;
+}
+
+.process-item:hover {
+    background: rgba(41, 217, 203, 0.035);
+}
+
+.process-index {
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+}
+
+.process-content > span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.process-content h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.process-content p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 8px;
+    max-width: 520px;
+}
+
+.process-result {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.process-result strong {
+    color: var(--accent);
+    font-size: 21px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.process-result span {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.process-arrow {
+    font-size: 23px;
+    color: var(--accent);
+    transition: 0.3s ease;
+}
+
+.process-arrow:hover {
+    transform: translate(4px, -4px);
+}
+
+
+/* ==============================
+   8. DESPRE PROIECT
+============================== */
+
+.about {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-top: 130px;
+    padding-bottom: 130px;
+}
+
+.about h2 {
+    margin-bottom: 25px;
+}
+
+.about > p {
+    max-width: 570px;
+    margin: 0 auto 35px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* ==============================
+   9. SUBSOL
+============================== */
+
+.footer {
+    min-height: 110px;
+    border-top: 1px solid var(--border);
+    padding: 25px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer > p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.copyright {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* ==============================
+   10. ADAPTARE PENTRU TABLETĂ
+============================== */
+
+@media (max-width: 950px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 160px;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .science-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .science-card:last-child {
+        grid-column: span 2;
+    }
+
+    .process-item {
+        grid-template-columns: 45px 1fr 120px 30px;
+        gap: 15px;
+    }
+
+}
+
+
+/* ==============================
+   11. ADAPTARE PENTRU TELEFON
+============================== */
+
+@media (max-width: 650px) {
+
+    .section-padding {
+        padding: 75px 6%;
+    }
+
+    .navbar {
+        height: 75px;
+        padding: 0 6%;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        z-index: 102;
+        padding: 10px;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background: var(--text);
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 74px;
+        left: 0;
+        width: 100%;
+        padding: 30px 6%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        gap: 25px;
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 140px 6% 50px;
+        gap: 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .hero-bottom {
+        margin-top: 55px;
+        font-size: 8px;
+        gap: 15px;
+    }
+
+    .hero-visual {
+        min-height: 340px;
+    }
+
+    .ring-one {
+        width: 280px;
+        height: 280px;
+    }
+
+    .ring-two {
+        width: 205px;
+        height: 205px;
+    }
+
+    .science-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .science-card:last-child {
+        grid-column: auto;
+    }
+
+    .process-item {
+        grid-template-columns: 35px 1fr 25px;
+        gap: 12px;
+        padding: 27px 5px;
+    }
+
+    .process-content h3 {
+        font-size: 17px;
+    }
+
+    .process-result {
+        grid-column: 2;
+    }
+
+    .process-arrow {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 6%;
+    }
+
+}
+
+
+/* ==============================
+   12. PREFERINȚE DE ANIMAȚIE
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* SECTIUNI FERMENTATIE */
+
+.process-section {
+    padding: 110px 8%;
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.section-heading {
+    max-width: 750px;
+    margin-bottom: 65px;
+}
+
+.section-tag {
+    color: #29D9CB;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin: 18px 0;
+}
+
+.section-heading p,
+.process-intro p,
+.process-card p,
+.process-card li {
+    color: #AAB7C2;
+    line-height: 1.85;
+}
+
+.process-content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 55px;
+    margin-bottom: 65px;
+    align-items: start;
+}
+
+.process-intro {
+    max-width: 950px;
+    margin: 65px 0;
+}
+
+.process-section h3 {
+    font-size: 1.45rem;
+    margin-bottom: 20px;
+}
+
+.process-intro p {
+    margin-bottom: 18px;
+}
+
+.process-card {
+    background: #101A22;
+    border: 1px solid rgba(41,217,203,0.13);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.process-card ul {
+    padding-left: 20px;
+}
+
+.process-card li {
+    margin-bottom: 10px;
+}
+
+.formula-box {
+    margin: 75px 0;
+    padding: 45px 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #10252B, #101A22);
+    border: 1px solid rgba(41,217,203,0.25);
+    border-radius: 22px;
+}
+
+.formula-box h3 {
+    margin-top: 18px;
+}
+
+.chemical-formula {
+    color: #29D9CB;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 700;
+    margin: 30px 0;
+    overflow-wrap: anywhere;
+}
+
+.formula-box p:last-child {
+    color: #AAB7C2;
+    line-height: 1.7;
+}
+
+@media (max-width: 750px) {
+    .process-section {
+        padding: 75px 6%;
+    }
+
+    .process-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .process-intro {
+        margin: 45px 0;
+    }
+
+    .formula-box {
+        padding: 35px 18px;
+    }
+}
+/* FERMENTATIA LACTICA */
+
+.lactic-introduction {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 45px;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+.lactic-main-text p,
+.lactic-classification > p,
+.lactic-mechanism > p,
+.yogurt-case-heading > p,
+.yogurt-stage p,
+.yogurt-conclusion p,
+.lactic-application p,
+.lactic-fact p {
+    color: #AAB7C2;
+    line-height: 1.85;
+}
+
+.lactic-highlight {
+    padding: 35px;
+    background: linear-gradient(145deg, #12343A, #101A22);
+    border: 1px solid rgba(41,217,203,0.25);
+    border-radius: 20px;
+}
+
+.lactic-highlight strong {
+    display: block;
+    color: #29D9CB;
+    font-size: 2rem;
+    margin: 18px 0;
+}
+
+.lactic-highlight p {
+    color: #AAB7C2;
+    line-height: 1.7;
+}
+
+.lactic-classification,
+.lactic-mechanism,
+.yogurt-case,
+.lactic-applications,
+.lactic-facts {
+    margin: 100px 0;
+}
+
+.lactic-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.lactic-type {
+    background: #101A22;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 32px;
+}
+
+.type-number {
+    display: inline-block;
+    color: #29D9CB;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.lactic-type h4,
+.yogurt-stage h4,
+.lactic-application h4 {
+    font-size: 1.15rem;
+    margin-bottom: 15px;
+}
+
+.lactic-type p {
+    color: #AAB7C2;
+    line-height: 1.8;
+}
+
+.mini-formula {
+    padding: 18px;
+    margin: 25px 0;
+    background: rgba(41,217,203,0.08);
+    border-radius: 10px;
+    color: #29D9CB;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.type-example {
+    font-size: 0.9rem;
+}
+
+.lactic-steps {
+    margin-top: 45px;
+    border-left: 2px solid rgba(41,217,203,0.35);
+    padding-left: 30px;
+}
+
+.lactic-step {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 38px;
+    position: relative;
+}
+
+.lactic-step > span {
+    color: #29D9CB;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 25px;
+}
+
+.lactic-step h4 {
+    margin-bottom: 10px;
+}
+
+.lactic-step p {
+    color: #AAB7C2;
+    line-height: 1.8;
+}
+
+.yogurt-case {
+    padding: 45px;
+    background: #0D171E;
+    border: 1px solid rgba(41,217,203,0.14);
+    border-radius: 24px;
+}
+
+.yogurt-case-heading {
+    max-width: 750px;
+    margin-bottom: 55px;
+}
+
+.yogurt-timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.yogurt-stage {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.yogurt-stage-number {
+    min-width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(41,217,203,0.5);
+    border-radius: 50%;
+    color: #29D9CB;
+    font-weight: 700;
+}
+
+.yogurt-conclusion {
+    margin-top: 50px;
+    padding: 25px;
+    background: rgba(41,217,203,0.07);
+    border-radius: 14px;
+}
+
+.yogurt-conclusion strong {
+    color: #29D9CB;
+}
+
+.lactic-application-grid,
+.lactic-fact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.lactic-application,
+.lactic-fact {
+    background: #101A22;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.lactic-application h4 {
+    color: #29D9CB;
+}
+
+.lactic-fact-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.lactic-fact strong {
+    color: #29D9CB;
+    display: block;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+@media (max-width: 750px) {
+    .lactic-introduction,
+    .lactic-types,
+    .yogurt-timeline,
+    .lactic-application-grid,
+    .lactic-fact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .yogurt-case {
+        padding: 25px 20px;
+    }
+
+    .lactic-classification,
+    .lactic-mechanism,
+    .yogurt-case,
+    .lactic-applications,
+    .lactic-facts {
+        margin: 70px 0;
+    }
+}
+/* FERMENTATIA ACETICA */
+
+.acetic-introduction {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 45px;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+.acetic-introduction p,
+.acetic-comparison > p,
+.acetic-microorganisms p,
+.acetic-mechanism > p,
+.vinegar-case > p,
+.vinegar-stage p,
+.acetic-applications p,
+.acetic-curiosity p {
+    color: #AAB7C2;
+    line-height: 1.85;
+}
+
+.acetic-highlight {
+    padding: 35px;
+    background: linear-gradient(145deg, #12343A, #101A22);
+    border: 1px solid rgba(41,217,203,0.25);
+    border-radius: 20px;
+}
+
+.acetic-highlight strong {
+    display: block;
+    color: #29D9CB;
+    font-size: 2rem;
+    margin: 18px 0;
+}
+
+.acetic-highlight p {
+    color: #AAB7C2;
+    line-height: 1.7;
+}
+
+.acetic-comparison,
+.acetic-microorganisms,
+.acetic-mechanism,
+.vinegar-case,
+.acetic-applications,
+.acetic-curiosity {
+    margin: 100px 0;
+}
+
+.acetic-facts-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 45px;
+    padding: 35px;
+    background: #101A22;
+    border: 1px solid rgba(41,217,203,0.15);
+    border-radius: 20px;
+}
+
+.acetic-facts-row > div:not(.acetic-arrow) {
+    flex: 1;
+}
+
+.acetic-facts-row span {
+    display: block;
+    color: #29D9CB;
+    margin-bottom: 15px;
+}
+
+.acetic-facts-row strong {
+    display: block;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+}
+
+.acetic-facts-row p {
+    color: #AAB7C2;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.acetic-arrow {
+    color: #29D9CB;
+    font-size: 1.5rem;
+}
+
+.acetic-reaction-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.acetic-reaction-step {
+    padding: 30px;
+    background: #101A22;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+}
+
+.acetic-reaction-step > span {
+    color: #29D9CB;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+.acetic-reaction-step h4 {
+    margin: 20px 0 15px;
+    font-size: 1.2rem;
+}
+
+.acetic-reaction-step p {
+    color: #AAB7C2;
+    line-height: 1.8;
+}
+
+.vinegar-case {
+    padding: 45px;
+    background: #0D171E;
+    border: 1px solid rgba(41,217,203,0.14);
+    border-radius: 24px;
+}
+
+.vinegar-case h3 {
+    margin: 20px 0;
+}
+
+.vinegar-stages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    margin-top: 45px;
+}
+
+.vinegar-stage {
+    position: relative;
+    padding-left: 60px;
+}
+
+.vinegar-stage > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #29D9CB;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.vinegar-stage h4 {
+    margin-bottom: 12px;
+}
+
+.acetic-application-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.acetic-application-grid > div {
+    padding: 25px;
+    background: #101A22;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+}
+
+.acetic-application-grid h4 {
+    color: #29D9CB;
+    margin-bottom: 15px;
+}
+
+.acetic-curiosity {
+    padding: 35px;
+    border-left: 3px solid #29D9CB;
+    background: rgba(41,217,203,0.05);
+}
+
+@media (max-width: 750px) {
+    .acetic-introduction,
+    .acetic-reaction-steps,
+    .vinegar-stages,
+    .acetic-application-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acetic-facts-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acetic-arrow {
+        transform: rotate(90deg);
+    }
+
+    .vinegar-case {
+        padding: 25px 20px;
+    }
+
+    .acetic-comparison,
+    .acetic-microorganisms,
+    .acetic-mechanism,
+    .vinegar-case,
+    .acetic-applications,
+    .acetic-curiosity {
+        margin: 70px 0;
+    }
+}
+/* COMPARATIA PROCESELOR */
+
+.comparison-section {
+    padding: 110px 8%;
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.comparison-intro,
+.comparison-conclusion {
+    max-width: 850px;
+    margin: 55px 0;
+}
+
+.comparison-intro p,
+.comparison-conclusion p,
+.comparison-note p {
+    color: #AAB7C2;
+    line-height: 1.85;
+}
+
+.comparison-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 45px 0;
+    border: 1px solid rgba(41,217,203,0.2);
+    border-radius: 16px;
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    background: #101A22;
+    text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    line-height: 1.6;
+}
+
+.comparison-table th {
+    color: #29D9CB;
+    background: #12232A;
+    font-size: 0.9rem;
+}
+
+.comparison-table td {
+    color: #AAB7C2;
+    font-size: 0.9rem;
+}
+
+.comparison-table td:first-child {
+    color: #F1F5F8;
+    font-weight: 600;
+}
+
+.comparison-table tbody tr:hover {
+    background: rgba(41,217,203,0.05);
+}
+
+.comparison-note {
+    padding: 25px;
+    background: rgba(41,217,203,0.06);
+    border-left: 3px solid #29D9CB;
+    border-radius: 8px;
+}
+
+.comparison-note strong {
+    color: #29D9CB;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.comparison-conclusion {
+    padding: 35px;
+    background: linear-gradient(135deg, #10252B, #101A22);
+    border-radius: 18px;
+    border: 1px solid rgba(41,217,203,0.15);
+}
+
+.comparison-conclusion h3 {
+    margin: 20px 0;
+}
+/* LABORATOR VIRTUAL */
+
+.lab-section {
+    padding: 110px 8%;
+    background: #0b151d;
+}
+
+.lab-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.lab-section .section-heading {
+    margin-bottom: 55px;
+}
+
+.lab-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+.lab-controls,
+.lab-results {
+    background: #111f29;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    padding: 32px;
+}
+
+.lab-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.lab-control {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.control-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.control-heading label {
+    color: #eaf3f6;
+    font-weight: 600;
+}
+
+.control-heading strong {
+    color: #36d6c3;
+    white-space: nowrap;
+}
+
+.lab-control p {
+    color: #8fa3ad;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.lab-control input[type="range"] {
+    width: 100%;
+    accent-color: #36d6c3;
+    cursor: pointer;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #70858f;
+    font-size: 12px;
+}
+
+.lab-reset {
+    padding: 13px 20px;
+    border: 1px solid #36d6c3;
+    border-radius: 10px;
+    background: transparent;
+    color: #36d6c3;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.lab-reset:hover {
+    background: #36d6c3;
+    color: #07151b;
+}
+
+.lab-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.result-header h3 {
+    color: #f1f7f9;
+    font-size: 23px;
+    margin-top: 12px;
+}
+
+.activity-circle {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    margin: 35px auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+        #36d6c3 360deg,
+        #243741 0deg
+    );
+    position: relative;
+}
+
+.activity-circle::before {
+    content: "";
+    position: absolute;
+    width: 158px;
+    height: 158px;
+    border-radius: 50%;
+    background: #111f29;
+}
+
+.activity-circle div {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.activity-circle strong {
+    font-size: 36px;
+    color: #36d6c3;
+}
+
+.activity-circle span {
+    color: #91a5af;
+    font-size: 12px;
+}
+
+.activity-status {
+    color: #36d6c3;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.co2-result {
+    width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+    background: #192c37;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.co2-result div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.co2-result span {
+    color: #9aadb6;
+    font-size: 13px;
+}
+
+.co2-result strong {
+    color: #36d6c3;
+    font-size: 25px;
+}
+
+.co2-icon {
+    color: #36d6c3;
+    font-size: 23px;
+    font-weight: 700;
+    padding: 12px;
+    border: 1px solid rgba(54, 214, 195, 0.3);
+    border-radius: 10px;
+}
+
+.result-explanation {
+    margin-top: 25px;
+    text-align: left;
+    width: 100%;
+}
+
+.result-explanation h4 {
+    color: #eaf3f6;
+    margin-bottom: 10px;
+}
+
+.result-explanation p {
+    color: #91a5af;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.lab-disclaimer {
+    margin-top: 25px;
+    padding: 20px;
+    border-left: 3px solid #36d6c3;
+    background: rgba(54, 214, 195, 0.06);
+    color: #91a5af;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.lab-disclaimer strong {
+    color: #36d6c3;
+}
+
+@media (max-width: 850px) {
+    .lab-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-section {
+        padding: 80px 6%;
+    }
+}
+
+@media (max-width: 500px) {
+    .lab-controls,
+    .lab-results {
+        padding: 22px;
+    }
+
+    .activity-circle {
+        width: 165px;
+        height: 165px;
+    }
+
+    .activity-circle::before {
+        width: 137px;
+        height: 137px;
+    }
+
+    .activity-circle strong {
+        font-size: 30px;
+    }
+
+    .control-heading label {
+        font-size: 14px;
+    }
+}
+/* TEST INTERACTIV */
+
+.quiz-section {
+    padding: 110px 8%;
+    background: #0e1a23;
+}
+
+.quiz-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.quiz-section .section-heading {
+    margin-bottom: 50px;
+}
+
+.quiz-box,
+.quiz-result {
+    background: #111f29;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #9aadb6;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+#quizScore {
+    color: #36d6c3;
+    font-weight: 700;
+}
+
+.quiz-progress {
+    height: 6px;
+    width: 100%;
+    background: #243741;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+#quizProgress {
+    height: 100%;
+    width: 12.5%;
+    background: #36d6c3;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#questionText {
+    color: #f1f7f9;
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.quiz-answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.quiz-answer {
+    padding: 17px;
+    text-align: left;
+    border: 1px solid #30434d;
+    border-radius: 12px;
+    background: #172832;
+    color: #dce8ec;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quiz-answer:hover:not(:disabled) {
+    border-color: #36d6c3;
+    background: #1b333b;
+}
+
+.quiz-answer:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+.quiz-answer.correct {
+    border-color: #36d6a0;
+    background: rgba(54, 214, 160, 0.12);
+    color: #65e9b7;
+}
+
+.quiz-answer.incorrect {
+    border-color: #e66d78;
+    background: rgba(230, 109, 120, 0.12);
+    color: #ff929b;
+}
+
+.quiz-feedback {
+    min-height: 65px;
+    margin-top: 22px;
+    color: #a9bbc3;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.quiz-feedback strong {
+    color: #36d6c3;
+}
+
+.quiz-next,
+.quiz-restart {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #36d6c3;
+    color: #07151b;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quiz-next:hover:not(:disabled),
+.quiz-restart:hover {
+    background: #65ead9;
+    transform: translateY(-2px);
+}
+
+.quiz-next:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.quiz-result {
+    text-align: center;
+    padding: 55px 30px;
+}
+
+.quiz-result h3 {
+    color: #f1f7f9;
+    font-size: 27px;
+    margin: 20px 0;
+}
+
+.final-score {
+    color: #36d6c3;
+    font-size: 55px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.quiz-result p {
+    color: #9aadb6;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.quiz-restart {
+    font-size: 14px;
+}
+
+.quiz-result[hidden] {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .quiz-section {
+        padding: 80px 6%;
+    }
+
+    .quiz-box,
+    .quiz-result {
+        padding: 23px;
+    }
+
+    .quiz-answers {
+        grid-template-columns: 1fr;
+    }
+
+    #questionText {
+        font-size: 19px;
+    }
+
+    .quiz-top {
+        font-size: 11px;
+    }
+
+    .final-score {
+        font-size: 45px;
+    }
+}
+
+/* BIBLIOGRAFIE SI SURSE */
+
+.sources-section {
+    padding: 110px 8%;
+    background: #0b151d;
+}
+
+.sources-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.sources-section .section-heading {
+    margin-bottom: 50px;
+}
+
+.sources-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.source-card {
+    background: #111f29;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 27px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.25s ease;
+}
+
+.source-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(54, 214, 195, 0.4);
+}
+
+.source-number {
+    color: #36d6c3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin-bottom: 17px;
+}
+
+.source-card h3 {
+    color: #edf5f7;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 9px;
+}
+
+.source-publisher {
+    color: #36d6c3;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.source-card > p:not(.source-publisher) {
+    color: #91a5af;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.source-card a {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #36d6c3;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.source-card a:hover {
+    color: #75f1e1;
+}
+
+.source-card a span {
+    font-size: 17px;
+}
+
+.sources-note {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(54, 214, 195, 0.06);
+    border-left: 3px solid #36d6c3;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.sources-note-icon {
+    color: #36d6c3;
+    font-size: 20px;
+}
+
+.sources-note p {
+    color: #91a5af;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 750px) {
+    .sources-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sources-section {
+        padding: 80px 6%;
+    }
+
+    .source-card {
+        padding: 23px;
+    }
+}
+
+/* CONCLUZII */
+
+.conclusion-section {
+    padding: 110px 8%;
+    background: #0e1a23;
+}
+
+.conclusion-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.conclusion-container > h2 {
+    color: #f1f7f9;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 18px 0;
+    max-width: 750px;
+}
+
+.conclusion-intro {
+    max-width: 850px;
+    color: #9aadb6;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 45px;
+}
+
+.conclusion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.conclusion-card {
+    background: #111f29;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 15px;
+    padding: 28px;
+    transition: 0.25s ease;
+}
+
+.conclusion-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(54,214,195,0.35);
+}
+
+.conclusion-card > span {
+    color: #36d6c3;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.conclusion-card h3 {
+    color: #edf5f7;
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 15px 0 12px;
+}
+
+.conclusion-card p {
+    color: #91a5af;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.conclusion-final {
+    margin-top: 30px;
+    padding: 32px;
+    border-left: 3px solid #36d6c3;
+    background: rgba(54,214,195,0.06);
+    border-radius: 0 14px 14px 0;
+}
+
+.conclusion-final p {
+    color: #c1d0d5;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    .conclusion-section {
+        padding: 80px 6%;
+    }
+
+    .conclusion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .conclusion-card {
+        padding: 23px;
+    }
+
+    .conclusion-final {
+        padding: 23px;
+    }
+}
